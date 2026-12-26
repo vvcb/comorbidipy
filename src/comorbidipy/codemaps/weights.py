@@ -45,7 +45,7 @@ for w in mapping:
             "canc": 2,
             "msld": 4,
             "metacanc": 6,
-            "aids": 2,
+            "aids": 4,
         }
         # UK SHMI (version 1.35 Sept 2020)
         weights[w]["shmi"] = {

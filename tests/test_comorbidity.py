@@ -95,6 +95,13 @@ class TestCharlsonScore:
         p3 = result.filter(pl.col("id") == "3")
         assert p3["copd"][0] == 1
 
+    def test_charlson_quan_weight_aids(self):
+        """AIDS/HIV has weight 4 in Quan et al. (2011), doi:10.1093/aje/kwq433."""
+        df = pl.DataFrame({"id": ["1"], "code": ["B20"]})
+        result = comorbidity(df, weighting=WeightingVariant.QUAN, age_col=None)
+
+        assert result["comorbidity_score"][0] == 4
+
     def test_charlson_with_age_adjustment(self):
         """Test Charlson calculation with age adjustment."""
         df = pl.DataFrame(
