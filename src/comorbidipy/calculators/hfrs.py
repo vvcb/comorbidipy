@@ -69,7 +69,10 @@ def hfrs(
     )
 
     # Filter to only codes that exist in HFRS mapping
-    working_df = working_df.filter(pl.col("mapped_code").is_in(_HFRS_CODES)).unique()
+    # and count each of them once per ID, however many subcodes (F00.0, F00.1) there are
+    working_df = working_df.filter(pl.col("mapped_code").is_in(_HFRS_CODES)).unique(
+        subset=[id_col, "mapped_code"]
+    )
 
     # Replace with HFRS weights and sum by ID
     working_df = working_df.with_columns(
