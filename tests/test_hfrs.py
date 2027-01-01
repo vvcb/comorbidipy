@@ -139,6 +139,19 @@ class TestHFRSCalculation:
 
         assert result["hfrs_score"][0] == single_result["hfrs_score"][0]
 
+    def test_hfrs_subcodes_counted_once(self):
+        """Test that codes with the same first 3 characters are counted once."""
+        df = pl.DataFrame(
+            {
+                "id": ["1", "1", "1", "2"],
+                "code": ["N39.0", "N39.3", "N390", "N39"],
+            }
+        )
+        result = hfrs(df).sort("id")
+
+        assert result["hfrs_score"].to_list() == [3.2, 3.2]
+        assert result["hfrs_category"].to_list() == ["Low", "Low"]
+
     def test_hfrs_multiple_codes_summed(self):
         """Test that multiple different codes are summed."""
         df = pl.DataFrame(
